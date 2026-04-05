@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Saklar Lampu</title>
+    <style>
+        body {
+            text-align: center;
+            font-family: Arial, sans-serif;
+            margin-top: 50px;
+        }
+
+        .container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        img {
+            width: 150px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>SAKLAR LAMPU</h1>
+
+    <div class="container">
+        <!-- Tombol Nyala -->
+        <button onclick="nyalakanLampu()">Nyalakan Lampu</button>
+
+        <!-- Gambar Lampu (Default: Mati) -->
+        <img id="lampu" src="Lampu mati.jpeg" alt="Lampu">
+
+        <!-- Tombol Mati -->
+        <button onclick="matikanLampu()">Matikan Lampu</button>
+    </div>
+
+    <br><br>
+    <button id="alertButton">Klik Saya!</button>
+
+    <script type="text/javascript">
+        // Ambil elemen tombol
+        const button = document.getElementById('alertButton');
+        button.addEventListener('click', function () {
+            alert('Halo Ananda');
+        });
+    </script>
+
+    <script>
+        // Fungsi untuk mengubah gambar menjadi menyala
+        function nyalakanLampu() {
+            document.getElementById('lampu').src = "Lampu nyala.jpeg";
+        }
+
+        // Fungsi untuk mengubah gambar menjadi mati
+        function matikanLampu() {
+            document.getElementById('lampu').src = "Lampu mati.jpeg";
+        }
+    </script>
+
+</body>
+
+</html>

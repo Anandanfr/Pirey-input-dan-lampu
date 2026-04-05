@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Tugas 2 - Form Mahasiswa</title>
+    <style>
+        body {
+            font-family: Arial;
+        }
+        h1 {
+            margin-bottom: 5px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+        td, th {
+            border: 1px solid #ccc;
+            padding: 8px;
+        }
+        th {
+            background-color: #eee;
+        }
+        .form-table td {
+            border: none;
+        }
+        button {
+            margin-top: 10px;
+            padding: 5px 10px;
+        }
+    </style>
+</head>
+<body>
+
+<h1>TUGAS 2</h1>
+<p id="tanggal"></p>
+
+<h2 align="center">Form Input Data Mahasiswa</h2>
+
+<form id="formData">
+    <table class="form-table">
+        <tr>
+            <td>NIM:</td>
+            <td><input type="text" id="nim" placeholder="Masukkan NIM"></td>
+        </tr>
+        <tr>
+            <td>Nama:</td>
+            <td><input type="text" id="nama" placeholder="Masukkan Nama"></td>
+        </tr>
+        <tr>
+            <td>Kelas:</td>
+            <td><input type="text" id="kelas" placeholder="Masukkan Kelas"></td>
+        </tr>
+        <tr>
+            <td>Gender:</td>
+            <td>
+                <input type="radio" name="gender" value="Laki-laki"> Laki-laki
+                <input type="radio" name="gender" value="Perempuan"> Perempuan
+            </td>
+        </tr>
+        <tr>
+            <td>Peminatan:</td>
+            <td>
+                <select id="peminatan">
+                    <option value="">Pilih Peminatan</option>
+                    <option>Data Sains</option>
+                    <option>Software</option>
+                    <option>Jaringan</option>
+                </select>
+            </td>
+        </tr>
+    </table>
+
+    <button type="submit">Kirim</button>
+</form>
+
+<!-- TABEL OUTPUT -->
+<table id="tabelData">
+    <thead>
+        <tr>
+            <th>NIM</th>
+            <th>Nama</th>
+            <th>Kelas</th>
+            <th>Gender</th>
+            <th>Peminatan</th>
+        </tr>
+    </thead>
+    <tbody>
+        <!--Data akan muncul di sini-->
+    </tbody>
+    
+</table>
+
+<script>
+// Tanggal otomatis
+document.getElementById("tanggal").textContent = 
+    "Tanggal Hari ini: " + new Date().toString();
+
+// Ambil form
+const form = document.getElementById("formData");
+const tabel = document.getElementById("tabelData").getElementsByTagName('tbody')[0];
+
+form.addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    // Ambil data
+    const nim = document.getElementById("nim").value;
+    const nama = document.getElementById("nama").value;
+    const kelas = document.getElementById("kelas").value;
+    const peminatan = document.getElementById("peminatan").value;
+
+    const genderEl = document.querySelector('input[name="gender"]:checked');
+    const gender = genderEl ? genderEl.value : "";
+
+    // Validasi
+    if (nim === "" || nama === "" || kelas === "" || gender === "" || peminatan === "") {
+        alert("Semua data harus diisi!");
+        return;
+    }
+
+    // Tambah ke tabel
+    const row = tabel.insertRow();
+
+    row.insertCell(0).textContent = nim;
+    row.insertCell(1).textContent = nama;
+    row.insertCell(2).textContent = kelas;
+    row.insertCell(3).textContent = gender;
+    row.insertCell(4).textContent = peminatan;
+
+    // Reset form
+    form.reset();
+});
+</script>
+
+</body>
+</html>
